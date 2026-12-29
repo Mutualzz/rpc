@@ -52,7 +52,7 @@ Host replies opcode `1`:
 
 ### Application IDs
 
-Create an application in the Mutualzz app under **Settings → Applications** and use its ID as `clientId`. The ID is public; no secret is involved.
+Create an application in the Mutualzz app under **User Settings → Developers** and use its ID as `clientId`. The ID is public; no secret is involved.
 
 When the ID belongs to a registered application, its name and icon are shown and the activity `name` is ignored. Unregistered IDs still work and show the `name` you send.
 

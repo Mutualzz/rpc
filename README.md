@@ -32,7 +32,7 @@ pnpm --filter @mutualzz/rpc build
 
 ## Get an application ID
 
-In the Mutualzz app, open **Settings → Applications**, create an application, set its icon, and copy its ID. Use that ID as `clientId`. Your activity then shows the application's name and icon.
+In the Mutualzz app, open **User Settings → Developers**, create an application, set its icon, and copy its ID. Use that ID as `clientId`. Your activity then shows the application's name and icon.
 
 ## Quick start
 
@@ -67,7 +67,7 @@ Keep the process (and socket) alive while the activity should show. Disconnectin
 
 | Option             | Type     | Description                                                                                              |
 | ------------------ | -------- | -------------------------------------------------------------------------------------------------------- |
-| `clientId`         | `string` | Required. Your application ID from **Settings → Applications**. Registered applications show their own name and icon |
+| `clientId`         | `string` | Required. Your application ID from **User Settings → Developers**. Registered applications show their own name and icon |
 | `connectTimeoutMs` | `number` | Default `5000`                                                                                           |
 | `path`             | `string` | Optional. Connect to a specific pipe/socket instead of scanning `0`–`9`                                  |
 
@@ -84,9 +84,18 @@ await rpc.setActivity({
   state?: string,
   type?: "playing" | "listening",
   applicationId?: string,
+  url?: string,
   timestamps?: { start?: number; end?: number },
+  assets?: {
+    largeImageUrl?: string,
+    largeText?: string,
+    smallImageUrl?: string,
+    smallText?: string,
+  },
 }, { pid?: number });
 ```
+
+Links and image URLs have to start with `https://`.
 
 Pass `null` (or call `clearActivity()`) to clear.
 
